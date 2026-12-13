@@ -1,0 +1,18 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - run: wget -q https://services.gradle.org/distributions/gradle-2.7-bin.zip
+      - run: unzip -q gradle-2.7-bin.zip -d /tmp
+      - run: /tmp/gradle-2.7/bin/gradle setupCIWorkspace build --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: speedtelly
+          path: build/libs/*.jar
